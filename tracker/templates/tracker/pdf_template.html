@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+        .button-container {
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            margin-right: 10px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+        }
+        .btn-success { background-color: green; }
+        .btn-danger { background-color: red; }
+    </style>
+</head>
+<body>
+    <h1>Expense Report</h1>
+
+    <!-- Export Buttons -->
+    <div class="button-container">
+        <a href="{% url 'export_csv' %}" class="btn btn-success">Download CSV</a>
+        <a href="{% url 'export_pdf' %}" class="btn btn-danger">Download PDF</a>
+    </div>
+
+    <!-- Expense Table -->
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+        </tr>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.title }}</td>
+            <td>{{ expense.amount }}</td>
+            <td>{{ expense.category }}</td>
+            <td>{{ expense.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
